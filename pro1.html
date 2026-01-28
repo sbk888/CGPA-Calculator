@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CGPA Calculator</title>
+
+<!-- SBK favicon (browser tab logo) -->
+<link rel="icon" type="image/svg+xml"
+href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<rect width='100' height='100' rx='20' fill='%23667eea'/>
+<text x='50' y='65' font-size='50' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>SBK</text>
+</svg>">
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.card {
+    background: white;
+    width: 380px;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* SBK logo */
+.logo {
+    text-align: center;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #667eea;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: 600;
+    color: #444;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    margin-bottom: 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.course {
+    background: #f7f7fb;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+#result {
+    text-align: center;
+    font-size: 20px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2 color:"green"><center>CGPA Calculator</center></h2>
+   
+    
+
+    <label>Number of Courses</label>
+    <input type="number" id="courses" placeholder="Eg: 6">
+
+    <button onclick="createInputs()">Add Courses</button>
+
+    <div id="inputs"></div>
+
+    <button onclick="calculateCGPA()">Calculate CGPA</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function createInputs() {
+    let n = document.getElementById("courses").value;
+    let div = document.getElementById("inputs");
+    div.innerHTML = "";
+
+    for (let i = 1; i <= n; i++) {
+        div.innerHTML += `
+        <div class="course">
+            <strong>Course ${i}</strong><br><br>
+            <label>Grade</label>
+            <select id="g${i}">
+                <option>O</option>
+                <option>A+</option>
+                <option>A</option>
+                <option>B+</option>
+                <option>B</option>
+                <option>C</option>
+            </select>
+
+            <label>Credits</label>
+            <input type="number" id="c${i}" placeholder="Eg: 3">
+        </div>`;
+    }
+}
+
+function gradeToPoint(grade) {
+    if (grade === "O") return 10;
+    if (grade === "A+") return 9;
+    if (grade === "A") return 8;
+    if (grade === "B+") return 7;
+    if (grade === "B") return 6;
+    if (grade === "C") return 5;
+}
+
+function calculateCGPA() {
+    let n = document.getElementById("courses").value;
+    let totalCredits = 0, totalPoints = 0;
+
+    for (let i = 1; i <= n; i++) {
+        let grade = document.getElementById("g" + i).value;
+        let credit = Number(document.getElementById("c" + i).value);
+        totalPoints += gradeToPoint(grade) * credit;
+        totalCredits += credit;
+    }
+
+    let cgpa = totalPoints / totalCredits;
+    document.getElementById("result").innerText =
+        "🎓 Your CGPA: " + cgpa.toFixed(2);
+}
+</script>
+
+</body>
+</html>
